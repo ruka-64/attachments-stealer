@@ -21,7 +21,7 @@ client.on('ready', (c) => logger.log('Logged in as', c.user.displayName));
 client.on('messageDelete', async (msg) => {
   if (!msg.author) return;
   if (msg.author.bot) return;
-  if (msg.guild.id !== config.guildId) return;
+  if (!config.guildId.includes(msg.guild.id)) return;
   if (msg.attachments.size > 0) {
     const attachments = msg.attachments.filter((x) => {
       if (!x.contentType) return false;
